@@ -1,0 +1,78 @@
+schema_version: 1
+
+context:
+  name: pywwt
+  version: "0.26.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 58145328a10f21c56719e70ce8b47334e8b8cf6dab794635ddb99384b73b6a16
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  build:
+    - nodejs =26  # prevent unnecessary matrixing here
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    # Keep alphabetized!
+    - astropy-base >=1.0
+    - beautifulsoup4
+    - ipyevents
+    - ipykernel
+    - ipywidgets >=7.0
+    - jupyterlab
+    - lxml
+    - matplotlib-base >=3
+    - nest-asyncio
+    - notebook
+    - numpy >=1.9
+    - pyqt
+    - python >=${{ python_min }}
+    - python-dateutil
+    - pytz
+    - qtpy
+    - reproject >=0.8
+    - requests
+    - toasty >=0.20
+    - tornado
+    - traitlets
+    - widgetsnbextension
+    - wwt_data_formats >=0.12
+    - wwt_kernel_data_relay >=0.2
+
+tests:
+  - python:
+      imports:
+        - pywwt
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script: run_test.py
+    requirements:
+      run:
+        - nbclassic
+        - python ${{ python_min }}.*
+        - xorg-libx11
+
+about:
+  summary: WorldWide Telescope in Python
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: http://github.com/WorldWideTelescope/pywwt
+
+extra:
+  recipe-maintainers:
+    - astrofrog
+    - pkgw
