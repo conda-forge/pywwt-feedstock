@@ -1,28 +1,29 @@
-{% set name = "pywwt" %}
-{% set version = "0.26.2" %}
+schema_version: 1
+
+context:
+  name: pywwt
+  version: "0.26.2"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: ${{ name|lower }}
+  version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
   sha256: 58145328a10f21c56719e70ce8b47334e8b8cf6dab794635ddb99384b73b6a16
 
 build:
-  noarch: python
   number: 0
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   build:
-    - nodejs =17  # prevent unnecessary matrixing here
-
+    - nodejs =26  # prevent unnecessary matrixing here
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - setuptools
     - pip
-
   run:
     # Keep alphabetized!
     - astropy-base >=1.0
@@ -35,7 +36,7 @@ requirements:
     - notebook
     - numpy >=1.9
     - pyqt
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
     - python-dateutil
     - pytz
     - qtpy
@@ -48,22 +49,29 @@ requirements:
     - wwt_data_formats >=0.12
     - wwt_kernel_data_relay >=0.2
 
-test:
-  imports:
-    - pywwt
-  requires:
-    - nbclassic
-    - python {{ python_min }}
-    - xorg-libx11  # needed for Tk import on Azure CI
+tests:
+  - python:
+      imports:
+        - pywwt
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script: run_test.py
+    requirements:
+      run:
+        - nbclassic
+        - python ${{ python_min }}.*
+        - xorg-libx11
 
 about:
-  home: http://github.com/WorldWideTelescope/pywwt
   summary: WorldWide Telescope in Python
   license: BSD-3-Clause
-  license_family: BSD
   license_file: LICENSE
+  homepage: http://github.com/WorldWideTelescope/pywwt
 
 extra:
   recipe-maintainers:
     - astrofrog
     - pkgw
+
