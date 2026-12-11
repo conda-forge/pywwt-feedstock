@@ -29,10 +29,12 @@ requirements:
     - astropy-base >=1.0
     - beautifulsoup4
     - ipyevents
+    - ipykernel
     - ipywidgets >=7.0
     - jupyterlab
     - lxml
     - matplotlib-base >=3
+    - nest-asyncio
     - notebook
     - numpy >=1.9
     - pyqt
