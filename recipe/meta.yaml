@@ -1,5 +1,5 @@
 {% set name = "pywwt" %}
-{% set version = "0.26.1" %}
+{% set version = "0.26.2" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 5ba8a990c4c8ec8c2f9aa65820db29b418b6e748919e9934da92a612729e7508
+  sha256: 58145328a10f21c56719e70ce8b47334e8b8cf6dab794635ddb99384b73b6a16
 
 build:
   noarch: python
